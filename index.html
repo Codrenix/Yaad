@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thinking of You Always ❤️</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Source+Sans+Pro:wght@300;400;600&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+            background: linear-gradient(135deg, #fff5f5 0%, #fef7ff 50%, #f0f9ff 100%);
+            min-height: 100vh;
+            color: #4a5568;
+            overflow-x: hidden;
+        }
+        
+        .playfair {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .heart-beat {
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .float {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 2s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .memory-card {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .memory-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .love-note {
+            background: linear-gradient(45deg, #ffecd2 0%, #fcb69f 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .love-note:hover {
+            transform: rotate(2deg);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .starry-bg {
+            background: linear-gradient(to bottom, #0f172a, #1e293b);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 4s infinite;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- Hero Section -->
+    <section class="starry-bg text-white min-h-screen flex items-center justify-center relative">
+        <div class="absolute inset-0">
+            <!-- Generate stars -->
+            <div id="stars"></div>
+        </div>
+        <div class="text-center z-10 px-4 max-w-4xl mx-auto fade-in">
+            <div class="text-6xl md:text-8xl mb-6 heart-beat">❤️</div>
+            <h1 class="playfair text-4xl md:text-6xl font-bold mb-6">
+                Every Second Without You<br>Feels Like Forever
+            </h1>
+            <p class="text-xl md:text-2xl mb-8 opacity-90">
+                My heart beats for the moment we're together again
+            </p>
+            <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 max-w-md mx-auto">
+                <h2 class="text-2xl font-semibold mb-4">Until I See You Again</h2>
+                <div id="countdown" class="text-3xl font-mono"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Love Messages -->
+    <section class="py-20 px-4">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="playfair text-3xl md:text-4xl font-bold mb-12">What My Heart Wants to Say</h2>
+            
+            <div class="grid md:grid-cols-2 gap-8 mb-16">
+                <div class="love-note p-8 rounded-2xl">
+                    <h3 class="text-2xl font-semibold mb-4">💌 My Dearest</h3>
+                    <p class="text-lg leading-relaxed">
+                        Meri pyaari jaan hame kabse aapki yaad aarahai or ye hum laptop me likh 
+                        rahe to emojis nahi hai. almost 3 mahine hogaye apni theek se baat nahi huyi
+                        na apun ek dusre ko sahi time nahi de paye lekin hame besabri se intezar karrahe 
+                        kab apun pahle jaise hi 9 se 11 baje tak ek dusre se itti saari baate karege.
+                        filhaal aap ghar par hai araam kijiye acha acha khana khayiye or jaldi hamare pass aayiye ❤️.
+                    </p>
+                </div>
+
+                <div class="love-note p-8 rounded-2xl">
+                    <h3 class="text-2xl font-semibold mb-4">🌟 You Complete Me</h3>
+                    <p class="text-lg leading-relaxed">
+                        Aapke bina khamoshi aur gehri lagti hai… 
+                        jaise hamare dil ka ek hissa adhoora ho.
+                        aur aapki chahte ki garmi ko seene par mehsoos karne ki firaaq hai.
+                        Har pal bas aapko yaad karte hai,
+                        aur intezaar karte hai us lamhe ka jab hum phir se ek saath honge ❤️.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Memory Lane -->
+            <h3 class="text-2xl font-semibold mb-8">Kuch Yaade Jo Hame Aapke Hone ka Ahsas Dilati Hai</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+                <div class="memory-card bg-white rounded-2xl overflow-hidden shadow-lg">
+                    <div class="aspect-square overflow-hidden">
+                        <img src="P5.jpg" alt="Romantic sunset walk on the beach holding hands with silhouettes against orange sky" class="w-full h-full object-cover" onerror="this.style.display='none'" />
+                    </div>
+                    <div class="p-4">
+                        <p class="text-sm text-gray-600">Zoo ki vo late morning walk</p>
+                    </div>
+                </div>
+                
+                <div class="memory-card bg-white rounded-2xl overflow-hidden shadow-lg">
+                    <div class="aspect-square overflow-hidden">
+                        <img src="P2.jpg" alt="Cozy coffee date morning with two mugs and pastries in a sunlit cafe" class="w-full h-full object-cover" onerror="this.style.display='none'" />
+                    </div>
+                    <div class="p-4">
+                        <p class="text-sm text-gray-600">Motu ko mall me kuch fizzi peene ka man karraha tha </p>
+                    </div>
+                </div>
+
+                <div class="memory-card bg-white rounded-2xl overflow-hidden shadow-lg">
+                    <div class="aspect-square overflow-hidden">
+                        <img src="P3.jpg" alt="Cozy coffee date morning with two mugs and pastries in a sunlit cafe" class="w-full h-full object-cover" onerror="this.style.display='none'" />
+                    </div>
+                    <div class="p-4">
+                        <p class="text-sm text-gray-600">Apna sabse acha Photo Ji bina edit kiye itna acha lagta hai </p>
+                    </div>
+                </div>
+
+                <div class="memory-card bg-white rounded-2xl overflow-hidden shadow-lg">
+                    <div class="aspect-square overflow-hidden">
+                        <img src="P1.jpg" alt="Cozy coffee date morning with two mugs and pastries in a sunlit cafe" class="w-full h-full object-cover" onerror="this.style.display='none'" />
+                    </div>
+                    <div class="p-4">
+                        <p class="text-sm text-gray-600">Gujju ko befikr khate huye dekhna</p>
+                    </div>
+                </div>
+                
+                <div class="memory-card bg-white rounded-2xl overflow-hidden shadow-lg">
+                    <div class="aspect-square overflow-hidden">
+                        <img src="P4.jpg" class="w-full h-full object-cover" onerror="this.style.display='none'" />
+                    </div>
+                    <div class="p-4">
+                        <p class="text-sm text-gray-600">Aaga khan place par itna enjoy karna or itte saare photos lena </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Love Note -->
+    <section class="py-20 px-4 bg-gradient-to-r from-pink-50 to-purple-50">
+        <div class="max-w-2xl mx-auto text-center">
+            <h2 class="playfair text-3xl md:text-4xl font-bold mb-8">Send Your Love</h2>
+            <div class="bg-white rounded-2xl p-8 shadow-xl">
+                <textarea 
+                    id="loveMessage" 
+                    class="w-full h-32 p-4 border border-gray-200 rounded-lg resize-none focus:ring-2 focus:ring-pink-300 focus:border-transparent"
+                    placeholder="Type your love message here..."
+                >Vo Hame thoda pyaar Chahiye tha agar bhej dete to..👉🏻👈🏻😗 </textarea>
+                <button 
+                    onclick="sendLove()" 
+                    class="mt-4 bg-gradient-to-r from-pink-500 to-purple-500 text-white px-8 py-3 rounded-lg hover:from-pink-600 hover:to-purple-600 transition-all duration-300"
+                >
+                    💝 Send Love
+                </button>
+                <div id="messageSent" class="mt-4 text-green-600 hidden">
+                    Meri Pyari Jaan 😘❤️ <br>
+                    chaliye thoda Pyaar to mila kabse tadap rahe the hum 😗😗.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final Message -->
+    <section class="py-20 px-4 text-center">
+        <div class="max-w-3xl mx-auto">
+            <div class="text-6xl mb-6 float">💖</div>
+            <h2 class="playfair text-3xl md:text-4xl font-bold mb-6">
+                Distance Means So Little<br>When Someone Means So Much
+            </h2>
+            <p class="text-xl text-gray-600 mb-8">
+                Even when we're apart, you're always in my thoughts and in my heart.
+            </p>
+            <div class="text-2xl text-pink-500 font-semibold">
+                Forever Yours
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Create stars for background
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            const starsCount = 150;
+            
+            for (let i = 0; i < starsCount; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.width = Math.random() * 3 + 'px';
+                star.style.height = star.style.width;
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 4 + 's';
+                star.style.opacity = Math.random() * 0.7 + 0.3;
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // Countdown timer (set to tomorrow at 6 PM as example)
+        function updateCountdown() {
+    const now = new Date();
+
+    // Target: aane wali 7 tareek sham 9 baje
+    let target = new Date();
+    target.setHours(21, 0, 0, 0); // 9:00 PM set karo
+    target.setDate(7); // Date ko 7th pe fix karo
+
+    // Agar current date 7 tareek 9 baje ke baad ho, to next month ki 7 tareek set kar do
+    if (now > target) {
+        target.setMonth(target.getMonth() + 1);
+    }
+
+    const diff = target - now;
+
+    if (diff <= 0) {
+        document.getElementById('countdown').innerHTML = "We're together! ❤️";
+        return;
+    }
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+    // Agar din bacha hai to din bhi dikhaye
+    document.getElementById('countdown').innerHTML = 
+        `${days}d ${hours.toString().padStart(2, '0')}h:${minutes.toString().padStart(2, '0')}m:${seconds.toString().padStart(2, '0')}s`;
+}
+
+        // Send love message
+        function sendLove() {
+            const message = document.getElementById('loveMessage').value;
+            const sentDiv = document.getElementById('messageSent');
+            
+            if (message.trim()) {
+                // Simulate sending (in real app, this would be an API call)
+                sentDiv.classList.remove('hidden');
+                setTimeout(() => {
+                    sentDiv.classList.add('hidden');
+                }, 3000);
+                
+                // Add animation effect
+                const hearts = ['💖', '💕', '💓', '💗', '💘'];
+                const randomHeart = hearts[Math.floor(Math.random() * hearts.length)];
+                
+                const floatingHeart = document.createElement('div');
+                floatingHeart.innerHTML = randomHeart;
+                floatingHeart.style.position = 'fixed';
+                floatingHeart.style.fontSize = '2rem';
+                floatingHeart.style.left = '50%';
+                floatingHeart.style.bottom = '50%';
+                floatingHeart.style.transform = 'translateX(-50%)';
+                floatingHeart.style.zIndex = '1000';
+                floatingHeart.style.animation = 'float 3s ease-in-out forwards';
+                document.body.appendChild(floatingHeart);
+                
+                setTimeout(() => {
+                    document.body.removeChild(floatingHeart);
+                }, 3000);
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            createStars();
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+            
+            // Add subtle hover effects to love notes
+            const notes = document.querySelectorAll('.love-note');
+            notes.forEach(note => {
+                note.addEventListener('mouseenter', () => {
+                    note.style.transform = 'rotate(2deg) scale(1.02)';
+                });
+                note.addEventListener('mouseleave', () => {
+                    note.style.transform = 'rotate(0deg) scale(1)';
+                });
+            });
+            
+            // Memory cards click effect
+            const memories = document.querySelectorAll('.memory-card');
+            memories.forEach(card => {
+                card.addEventListener('click', () => {
+                    card.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        card.style.transform = '';
+                    }, 300);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+
